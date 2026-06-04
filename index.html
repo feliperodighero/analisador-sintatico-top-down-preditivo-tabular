@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisador Sintático Top-Down Preditivo Tabular</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Analisador Sintático Top-Down Preditivo Tabular (LL1)</h1>
+        <p>Disciplina de Compiladores - TDE</p>
+    </header>
+
+    <div class="container">
+        <section class="panel">
+            <h2>Gramática (GLC Fatorada e Sem Recursão à Esquerda)</h2>
+            <div id="grammar-view" class="code-box"></div>
+        </section>
+
+        <section class="panel double-col">
+            <div>
+                <h2>Conjuntos FIRST</h2>
+                <div id="first-view" class="code-box"></div>
+            </div>
+            <div>
+                <h2>Conjuntos FOLLOW</h2>
+                <div id="follow-view" class="code-box"></div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Tabela de Parsing M[A, a]</h2>
+            <div class="table-container">
+                <table id="parsing-table"></table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Entrada de Sentenças</h2>
+            <div class="controls">
+                <button id="btn-generate" class="btn">Gerar Sentença</button>
+                <input type="text" id="sentence-input" placeholder="Ex: id + id * ( id )">
+                <button id="btn-parse" class="btn primary">Reconhecer</button>
+                <button id="btn-clear" class="btn danger">Limpar / Reiniciar</button>
+            </div>
+            <div id="result-message" class="result hidden"></div>
+        </section>
+
+        <section class="panel">
+            <h2>Reconhecimento (Pilha) Passo a Passo</h2>
+            <div class="table-container">
+                <table id="trace-table">
+                    <thead>
+                        <tr>
+                            <th>Pilha</th>
+                            <th>Entrada Restante</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
